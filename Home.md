@@ -1,0 +1,53 @@
+vue 的核心是viewModel 驱动视图  
+发布订阅模式 重新定义数组的getter和setter方法，进行依赖收集，数据更新时通知依赖组件更新视图。
+响应式的主要操作发生在 beforCreate 之后 created之前
+ Object.definProperty(objectkey，'__ob__',{value,enumberable}) // 给属性设置__ob__ 表示该属性已经被检测了  
+
+
+### dep  
+dep.depend() 收集依赖 dep.notify() 派发更新 // 收集的是watcher 
+### 什么时候  
+获取值的时候，收集依赖 更新值得时候，派发更新 所以要用到 Object.defineProperty()
+
+
+
+
+## 什么是响应式  
+修改数据时，对应的视图会随之改变 数据改变，页面改变 数据改变，使用该数据的页面、计算属性、侦听器都会再执行一次  
+
+## Object.defineProprty
+  
+## 观察者模式
+
+### observe 响应式的入口  
+判断是否是对象 不是 return  
+判断对象是否已经有__ob__（是否被监测过） 有 return 对象.__ob__; 如果没有，就给对象创建__ob__（new Observer()）最后return 对象（不是对象__ob__）  实际使用到这个方法的地方并没有接收这个return的，为什么要return呢？？  
+    
+### Observer 观察者  
+里面 new Dep()  
+设置 data 的 __ob__ 的内容 Object.defineProperty(data, '__ob__', {value: new Observer() 的值, enumberable, writable, cinfigurable})  
+如果是对象执行 this.walk(data); 遍历key 执行 defineReactive()  
+  
+### defineReactive  给obj的key添加get和set，使其具有收集依赖和派发更新的能力，同时new Dep() 收集依赖和派发更新
+new Dep();
+执行observe();给下一级对象添加__ob__  
+将一项key 变得可以劫持收集 调用 Object.defineProperty()
+get 中 dep.depend()  
+set 中 新赋值的也要添加__ob__ 执行observe(newValue)  dep.notify()
+
+
+# 初始化数据并且转化为响应式的过程  
+instance/index.js initMixin initState initData   
+* initData 获取data，同时保存到vm._data 
+* 设置代理，访问data就相当于访问_data  
+*  observe(data)  
+   - 不处理简单类型的数据  
+   - 为data生成__ob__对象，并返回  
+   - new Observer(data)  
+    - 在循环中使用defineReactive处理data的每个属性  
+       - 为每个属性创建dep对象，用来收集依赖和派发更新  
+       - get方法中收集依赖  
+       - set方法中派发更新
+
+
+
