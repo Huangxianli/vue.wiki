@@ -51,3 +51,12 @@ instance/index.js initMixin initState initData
 
 
 
+
+### 数组  
+push pop unshift shift splice sort reverse  
+重写这些方法 
+* 实现原有功能
+* 派发更新  
+在原型上修改  
+
+
