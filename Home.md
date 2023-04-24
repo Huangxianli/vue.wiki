@@ -122,3 +122,10 @@ push pop shift unshift splice sort reverse
 	给arrayMethods重写这7个方法 如果是赋值，还要新的值进行observe，在这里手动的触发__ob__.dep.notify();
 	给当前数组实例的__proto__ 添加这几个方法
 </code>
+
+## watcher
+<code>
+this.value = this.get()
+	给Dep.target 静态属性赋值 当前的watcher实例
+	读取 new Watcher时传过来的第二个参数 (data.a)，相当于触发了a的get方法，就触发了之前Object.definePropety()中设置的
+</code>
