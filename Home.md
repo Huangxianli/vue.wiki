@@ -114,3 +114,11 @@ push pop unshift shift splice sort reverse
     当前dep的subs调用update()
    */
 </code>
+## 数组的响应式的实现
+<code>
+Observer中 添加 __ob__ 之后
+push pop shift unshift splice sort reverse
+ 基于Array的原型创建一个对象 arrayMethods 
+	给arrayMethods重写这7个方法 如果是赋值，还要新的值进行observe，在这里手动的触发__ob__.dep.notify();
+	给当前数组实例的__proto__ 添加这几个方法
+</code>
