@@ -60,3 +60,57 @@ push pop unshift shift splice sort reverse
 在原型上修改  
 
 
+
+# vue响应式原理
+### observe
+<code>
+/*
+  判断传过来的value中是否已经存在__ob__属性  
+    存在直接return value.__ob__  
+    不存在 new 一个 Observer 实例，并将这个实例return  
+      Observer：  
+ */  
+</code>
+### Observer
+<code>
+/*
+  给传过来的 value 对象设置属性 __ob__ 值为当前的实例  
+    当前实例：  
+      value：传过来的value  
+      dep -> new Dep() 
+  遍历传过来的value的key，依次调用 denfineReactive方法  
+ */  
+</code>
+### defineReactive
+<code>
+/*
+  dep -> new Dep()  
+  获取传过来的对象自己的getter和setter  
+  调用observe方法，也就是给传过来的对象添加__ob__  
+  调用Object.defineProperty() 在get和set中处理  
+    get：判断 Dep.target是否存在，存在 dep.depend()   
+    set：给新赋的值 调用 observe(newValue) dep.notify()  
+  return dep
+ */
+</code>
+### depend
+<code>
+ /* 
+  判断Dep.target是否存在
+  Dep.target 调用addDep(当前的dep实例)
+ */
+</code>
+### addSub
+<code>
+ /*
+    向dep.subs里面添加watcher实例 
+   */
+</code>
+### notify
+<code>
+ /*
+    过滤掉当前dep实例subs属性中空的项，（清除空watcher）
+    按照里面值的id进行一个排序
+    当前dep的subs调用update()
+   */
+</code>
