@@ -129,3 +129,5 @@ this.value = this.get()
 	给Dep.target 静态属性赋值 当前的watcher实例
 	读取 new Watcher时传过来的第二个参数 (data.a)，相当于触发了a的get方法，就触发了之前Object.definePropety()中设置的
 </code>
+
+https://v2.vuejs.org/v2/guide/security.html
